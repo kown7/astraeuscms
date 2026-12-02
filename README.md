@@ -38,3 +38,8 @@ The output is exactly 64 hexadecimal characters (32 bytes). Example format only�
 Users opening or resetting to an encrypted snapshot must enter the key out of band. The browser uses it only to decrypt the ZIP and does not store it. A wrong key leaves the current workspace unchanged. This protects only the published base ZIP: it does not encrypt browser-local repository data or exported ZIPs, and it cannot hide a publicly readable GitHub repository.
 
 The sidebar uses 📄 for `none` and 🔑 for `aes-256-gcm`. A missing key selects plaintext mode.
+
+## Cloudflare adapter in browser preview
+
+For this repository, `ASTRAEUSCMS_PREVIEW_BUILD=1` omits the Cloudflare adapter so its static output can run in WebContainers. Cloudflare Worker bindings and SSR are not previewed.
+

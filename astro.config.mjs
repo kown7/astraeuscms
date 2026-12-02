@@ -19,5 +19,6 @@ export default defineConfig({
       },
   },
 
-  adapter: cloudflare(),
+  // WebContainers can preview the static site without Cloudflare's workerd runtime.
+  ...(process.env.ASTRAEUSCMS_PREVIEW_BUILD === '1' ? {} : { adapter: cloudflare() }),
 });
