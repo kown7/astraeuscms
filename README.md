@@ -19,27 +19,17 @@ Open `http://localhost:4321/admin/`.
 
 `npm run build` writes the static site to the Git-ignored `dist/` folder. GitHub Actions builds with `ASTRO_BASE=/astraeuscms` and deploys `dist/` to Pages on pushes to `main`; set the repository’s Pages source to **GitHub Actions**. The build requires a normal, non-bare Git working copy with full history and a named branch.
 
+## Browser-based site preview
+
+Use **Preview in new tab** in the admin bar. The preview route alone loads the WebContainer runtime and its COOP/COEP service worker; normal Git editing keeps using the existing admin worker. The runner reads a filtered copy of the saved same-origin LightningFS worktree and builds that copy in its own WebContainer. It does not include `.git`, credentials, common private-key files, or `.env` files (except sample templates).
+
+The runner does not lock the repository across tabs. It captures files when the build starts; changes made after capture require a rebuild. Avoid editing while the runner is capturing the initial file copy.
+
+The COI service worker is scoped to `/admin/preview/`, so it reloads only the preview tab. `astro dev` does not provide production COOP/COEP headers; test the runner from a secure origin or production preview server.
+
+## Publish changes
+
 After editing, use **Push to GitHub** with a fine-grained PAT that has repository `Contents: write`. **Reset to snapshot** replaces this browser’s local edits and commits with the ZIP in the current deployment; export the repository first if you need to keep that work. Reset does not fetch GitHub—the deployment snapshot changes only after a new build and deployment. Alternatively, download the repository ZIP and use `git status`, `git log`, and `git push origin <branch>` from your console.
 
 ## Snapshot metadata and optional encryption
-
-`admin/snapshot.json` is public and contains the snapshot version, base commit SHA, branch, build timestamp, archive-encryption mode, and AES-GCM IV when enabled. It contains no repository files, key, or credentials. This metadata remains visible when the ZIP is encrypted.
-
-`ASTRAEUSCMS_SNAPSHOT_KEY_HEX` is optional. When unset or empty, builds publish a plaintext `base-git.zip`; when set, it must be a 32-byte AES key encoded as exactly 64 hexadecimal characters, and the build encrypts the ZIP with AES-256-GCM. The GitHub Actions workflow reads this value from the repository Actions secret of the same name; if that secret is absent, deployment remains plaintext. Local encrypted builds use the same environment variable.
-
-Generate a key once with:
-
-```sh
-openssl rand -hex 32
-```
-
-The output is exactly 64 hexadecimal characters (32 bytes). Example format only—do not use this as a real key: `0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef`. Save the generated key in a password manager and as the GitHub Actions secret `ASTRAEUSCMS_SNAPSHOT_KEY_HEX`; reuse that same key for later builds so existing encrypted snapshots remain unlockable. For local builds, export the saved value as `ASTRAEUSCMS_SNAPSHOT_KEY_HEX` before running `npm run build` or `npm run dev`.
-
-Users opening or resetting to an encrypted snapshot must enter the key out of band. The browser uses it only to decrypt the ZIP and does not store it. A wrong key leaves the current workspace unchanged. This protects only the published base ZIP: it does not encrypt browser-local repository data or exported ZIPs, and it cannot hide a publicly readable GitHub repository.
-
-The sidebar uses 📄 for `none` and 🔑 for `aes-256-gcm`. A missing key selects plaintext mode.
-
-## Cloudflare adapter in browser preview
-
-For this repository, `ASTRAEUSCMS_PREVIEW_BUILD=1` omits the Cloudflare adapter so its static output can run in WebContainers. Cloudflare Worker bindings and SSR are not previewed.
 

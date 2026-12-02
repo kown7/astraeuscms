@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<Layout title="AstraeusCMS · Site preview" showSiteHeader={false}>
+  <script is:inline src={`${baseUrl}admin/coi-serviceworker-preview-register.js`}></script>
+  <main class="preview-runner" data-preview-runner>
+    <header class="preview-header">
+      <div class="preview-heading">
+        <p class="preview-eyebrow">BROWSER WORKTREE</p>
+        <h1>Site preview</h1>
+        <p data-preview-status role="status" aria-live="polite">Preparing preview…</p>
+      </div>
+      <div class="preview-actions">
+        <a class="preview-back" href={`${baseUrl}admin/`}>Back to editor</a>
+        <button class="preview-rebuild" type="button" data-preview-rebuild disabled>Build again</button>
+      </div>
+    </header>
+    <section class="preview-canvas" aria-label="Built site preview">
+      <div class="preview-empty" data-preview-empty>Preparing the browser worktree…</div>
+      <iframe data-preview-frame title="Built Astro site" referrerpolicy="no-referrer" hidden></iframe>
+    </section>
+    <details class="preview-log">
+      <summary>Build output</summary>
+      <pre data-preview-output aria-label="Preview build output" hidden></pre>
+    </details>
+  </main>
+  <script>
+    import '../../components/astro-preview.js';
+  </script>
+</Layout>
+
+<style is:global>
+  body.admin-site { background: #f4f6fa; }
+  .preview-runner { min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; color: #252a35; }
+  .preview-header { min-height: 76px; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #e3e7ed; background: #fff; }
+  .preview-heading { min-width: 0; }
+  .preview-eyebrow { margin: 0 0 4px; color: #7a70df; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+  .preview-heading h1 { margin: 0; font-size: 19px; line-height: 1.25; }
+  .preview-heading [data-preview-status] { margin: 5px 0 0; color: #747b89; font-size: 12px; }
+  .preview-actions { display: flex; align-items: center; gap: 12px; flex: none; }
+  .preview-back { color: #5b6270; font-size: 12px; text-decoration: none; }
+  .preview-back:hover { color: #5146ca; text-decoration: underline; }
+  .preview-rebuild { padding: 9px 13px; border: 0; border-radius: 6px; color: #fff; background: #7169d9; font: inherit; font-size: 12px; cursor: pointer; }
+  .preview-rebuild:hover:not(:disabled) { background: #5f56c5; }
+  .preview-rebuild:disabled { opacity: .55; cursor: wait; }
+  .preview-canvas { min-height: 0; display: grid; background: #fff; }
+  .preview-canvas iframe { width: 100%; height: 100%; min-height: 55vh; border: 0; background: #fff; }
+  .preview-canvas iframe[hidden] { display: none; }
+  .preview-empty { min-height: 55vh; display: grid; place-items: center; padding: 24px; color: #777e8b; text-align: center; font-size: 14px; }
+  .preview-empty[hidden] { display: none; }
+  .preview-log { border-top: 1px solid #e3e7ed; background: #fff; }
+  .preview-log summary { padding: 10px 22px; color: #626977; cursor: pointer; font-size: 11px; }
+  .preview-log pre { max-height: 24vh; overflow: auto; margin: 0; padding: 12px 22px; color: #d5d9e3; background: #202633; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  @media (max-width: 620px) {
+    .preview-header { align-items: flex-start; padding: 12px; }
+    .preview-actions { flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+    .preview-canvas iframe { min-height: 60vh; }
+    .preview-log summary, .preview-log pre { padding-right: 12px; padding-left: 12px; }
+  }
+</style>

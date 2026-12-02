@@ -96,6 +96,8 @@ The admin page is static HTML plus client-side JavaScript; no server adapter or 
 - “Reset to snapshot” fetches `admin/snapshot.json` and `admin/base-git.zip` from the current deployment with cache bypass. It validates matching branch and commit metadata, checks out the ZIP in staging, then replaces the browser repository after the user types `RESET`. It discards browser-local edits and commits; failed download, validation, or staged checkout leaves the active workspace unchanged. Incomplete cleanup is surfaced. Reset does not contact GitHub.
 - Persist the repo and local commits in IndexedDB so a reload does not reset the branch. Show a clear export/backup reminder because browser storage can be cleared or evicted.
 - “Download repository” zips the current working tree and `.git` state, including local commit objects and refs.
+- Open `/admin/preview/` in a new tab. Only that route loads WebContainer and registers the COOP/COEP service worker; keep its scope under `/admin/preview/` so repository editing does not reload.
+- The runner reads a filtered copy of the saved LightningFS worktree into its own WebContainer. No cross-tab lock: avoid editing while the initial copy is captured; rebuild to pick up later saves.
 
 The initial UI uses the branch checked out at build time. It does not switch branches or use Git smart-HTTP fetch/pull; reset restores the snapshot embedded in the current deployment. GitHub changes appear in the admin only after a new build and deployment.
 

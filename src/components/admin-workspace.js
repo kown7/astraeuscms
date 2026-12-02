@@ -857,11 +857,37 @@ document.querySelector('#published-reset-confirmation')?.addEventListener('chang
   }
 });
 
+async function openLocalSitePreview() {
+  syncMarkdownEditorToSource();
+  if (!repository) {
+    showToast('Wait for the browser repository to finish loading before previewing.');
+    return;
+  }
+  const needsSave = Boolean(editor && selectedPath && isTextFile && editor.value !== editorBaselineText);
+  if (needsSave && !window.confirm('Save unsaved editor changes to the local worktree before previewing?')) return;
+
+  const previewTab = window.open('about:blank', '_blank');
+  if (!previewTab) {
+    showToast('The preview tab was blocked. Allow popups for this site and try again.');
+    return;
+  }
+
+  try {
+    if (needsSave) await saveSelected();
+    const previewUrl = new URL(`${BASE_URL}admin/preview/`, window.location.origin);
+    previewTab.location.replace(previewUrl.href);
+  } catch (error) {
+    previewTab.close();
+    showToast(`Could not prepare preview: ${error.message}`);
+  }
+}
+
 function handleAction(action) {
   switch (action) {
     case 'save': void saveSelected().catch((error) => showToast(`Save failed: ${error.message}`)); break;
     case 'commit': openDialog('commit'); break;
     case 'download': openDialog('download'); break;
+    case 'preview-site': void openLocalSitePreview().catch((error) => showToast(`Preview failed: ${error.message}`)); break;
     case 'export': void exportRepository(); break;
     case 'new-file':
       if (document.querySelector('[data-new-file-form]')) {
