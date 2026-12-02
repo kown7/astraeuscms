@@ -305,7 +305,7 @@ async function buildPreview() {
     }
 
     setStatus('Building the Astro site…');
-    await runCommand(container, 'npm', ['run', 'build'], generation, PREVIEW_ENV);
+    await runCommand(container, 'sh', ['-c', 'ASTRAEUSCMS_PREVIEW_BUILD=1 npm run build --ignore-scripts'], generation, PREVIEW_ENV);
     if (!isCurrent(generation)) return;
     setStatus('Starting Astro preview…');
     await waitForPreviewServer(container, generation);
