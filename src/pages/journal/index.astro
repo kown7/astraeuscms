@@ -6,12 +6,12 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<Layout title="Journal | A Small Site">
+<Layout title="Journal | A Small CMS">
   <main class="site-page-main">
     <header class="site-page-intro">
-      <p class="site-eyebrow">A SMALL SITE · JOURNAL</p>
+      <p class="site-eyebrow">ASTRAEUS CMS · JOURNAL</p>
       <h1>Journal</h1>
-      <p>Notes, ideas, and updates from this little corner of the web.</p>
+      <p>Notes, ideas, and updates from this little CMS for the web.</p>
     </header>
     <ul class="site-post-grid">
       {posts.map((post) => (

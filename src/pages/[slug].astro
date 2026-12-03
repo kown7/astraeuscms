@@ -13,11 +13,11 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const { Content } = await render(page);
 ---
-<Layout title={`${page.data.title} | A Small Site`}>
+<Layout title={`${page.data.title} | ASTRAEUS CMS`}>
   <main class="site-page-main">
     <article class="site-article">
       <header class="site-article-header">
-        <p class="site-eyebrow">A SMALL SITE · ABOUT</p>
+        <p class="site-eyebrow">ASTRAEUS CMS · ABOUT</p>
         <h1>{page.data.title}</h1>
         {page.data.description && <p class="site-article-description">{page.data.description}</p>}
       </header>

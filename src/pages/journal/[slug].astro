@@ -13,12 +13,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<Layout title={`${post.data.title} | A Small Site`}>
+<Layout title={`${post.data.title} | ASTRAEUS CMS`}>
   <main class="site-page-main">
     <article class="site-article">
       <a class="site-back-link" href={`${baseUrl}journal/`}>← All journal posts</a>
       <header class="site-article-header">
-        <p class="site-eyebrow">A SMALL SITE · JOURNAL</p>
+        <p class="site-eyebrow">ASTRAEUS CMS · JOURNAL</p>
         <h1>{post.data.title}</h1>
         <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
         {post.data.description && <p class="site-article-description">{post.data.description}</p>}
