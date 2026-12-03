@@ -16,6 +16,9 @@ const menuHref = (href: string) => href.startsWith('/') && !href.startsWith('//'
 				{menu.data.items.map((item) => <a href={menuHref(item.href)}>{item.label}</a>)}
 			</nav>
 		)}
+		<a class="site-github-link" href="https://github.com/kown7/astraeuscms" target="_blank" rel="noopener noreferrer" aria-label="View AstraeusCMS on GitHub (opens in a new tab)" title="View repository on GitHub">
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.41 7.86 10.94.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.5 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.35.78 1.03.78 2.08v3.08c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+		</a>
 		<button class="site-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
 			<span data-theme-icon aria-hidden="true">☾</span>
 		</button>

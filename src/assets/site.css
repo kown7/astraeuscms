@@ -137,7 +137,8 @@ body.public-site button { font: inherit; }
 }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] { color: var(--site-header-ink); }
-.site-theme-toggle {
+.site-theme-toggle,
+.site-github-link {
   width: 38px;
   height: 38px;
   flex: 0 0 auto;
@@ -147,12 +148,13 @@ body.public-site button { font: inherit; }
   border-radius: 50%;
   color: var(--site-toggle-ink);
   background: var(--site-toggle-bg);
-  cursor: pointer;
-  font-size: 19px;
-  line-height: 1;
   transition: background .16s ease, border-color .16s ease, transform .16s ease;
 }
-.site-theme-toggle:hover { transform: translateY(-1px); border-color: var(--site-toggle-border); filter: brightness(.97); }
+.site-theme-toggle { cursor: pointer; font-size: 19px; line-height: 1; }
+.site-github-link { text-decoration: none; }
+.site-github-link svg { width: 20px; height: 20px; fill: currentColor; }
+.site-theme-toggle:hover,
+.site-github-link:hover { transform: translateY(-1px); border-color: var(--site-toggle-border); filter: brightness(.97); }
 
 .site-home-hero {
   min-height: 535px;
@@ -291,7 +293,7 @@ body.public-site button { font: inherit; }
   .site-brand { margin-right: auto; font-size: 14px; }
   .site-nav { width: 100%; order: 3; margin: 0; padding: 5px 0 3px; justify-content: space-between; gap: 12px; }
   .site-nav a { font-size: 12px; }
-  .site-theme-toggle { width: 35px; height: 35px; }
+  .site-theme-toggle, .site-github-link { width: 35px; height: 35px; }
   .site-home-hero { min-height: 490px; padding: 68px 20px 76px; }
   .site-announcement { margin-bottom: 24px; font-size: 11px; }
   .site-hero-content h1 { font-size: clamp(42px, 12vw, 64px); }
