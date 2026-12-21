@@ -1,7 +1,7 @@
 {
-  "name": "astraeuscms-admin",
+  "name": "@astraeuscms/astraeuscms-admin",
   "version": "0.1.0",
-  "description": "A local-first repository editor Astro integration.",
+  "description": "A local-first repository editor (CMS) Astro integration.",
   "type": "module",
   "scripts": {
     "sbom": "npm sbom --workspace=astraeuscms-admin --sbom-format=spdx"
@@ -35,7 +35,7 @@
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kown7/astraeuscms.git",
+    "url": "git+https://github.com/kown7/astraeuscms.git",
     "directory": "packages/admin"
   },
   "peerDependencies": {
