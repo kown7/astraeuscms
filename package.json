@@ -2,6 +2,9 @@
   "name": "astraeuscms",
   "type": "module",
   "version": "0.0.1",
+  "workspaces": [
+    "packages/*"
+  ],
   "engines": {
     "node": ">=22.23.4",
     "npm": ">=9.6.5"
@@ -13,11 +16,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@isomorphic-git/lightning-fs": "^4.10.5",
-    "astro": "^7.4.8",
-    "buffer": "^6.0.3",
-    "ckeditor5": "^49.1.0",
-    "fflate": "^0.8.3",
-    "isomorphic-git": "^1.44.13"
+    "astraeuscms-admin": "0.1.0",
+    "astro": "^7.4.8"
   }
 }

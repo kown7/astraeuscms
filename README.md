@@ -4,7 +4,7 @@ A local-first CMS for Astro. Edit the repository in `/admin/`; use its Git page 
 
 The sidebar status dot is red for uncommitted changes, orange when local `HEAD` differs from the last-known upstream commit, and green when aligned. It uses the deployed snapshot or the most recent explicit push result; GitHub is not polled in the background.
 
-The local Astro integration injects the `/admin` route and creates a `.git`-only snapshot before Astro serves or builds the site. Development allows a dirty worktree; builds require a clean one and write `public/admin/base-git.zip` with `public/admin/snapshot.json`. The browser checks out that commit to materialize the files.
+The `astraeuscms-admin` workspace package injects the `/admin` route and creates a `.git`-only snapshot before Astro serves or builds the site. Development allows a dirty worktree; builds require a clean one and write `public/admin/base-git.zip` with `public/admin/snapshot.json`. The browser checks out that commit to materialize the files.
 
 ## Run locally
 

@@ -25,7 +25,7 @@ The browser contains a real local Git working repository, not a mock working-tre
 
 ## 2. Build-time Git snapshot
 
-The local admin Astro integration injects the `/admin` route and creates the Git snapshot from the consuming project during Astro config setup. It reads the current checkout and never contacts a Git remote.
+The `astraeuscms-admin` workspace package injects the `/admin` route and creates the Git snapshot from the consuming project during Astro config setup. It reads the current checkout and never contacts a Git remote.
 
 The build archive contains the local `.git` directory only; the working tree is not duplicated. Git objects contain the committed file contents, and `HEAD` plus the current branch identify which tree the browser must materialize. Require a clean worktree so the snapshot cannot silently omit edits.
 
@@ -79,7 +79,7 @@ The menu YAML file has no URL of its own; its `items` contain link destinations.
 
 Blog entries use frontmatter such as `title`, `pubDate`, `description`, and `draft`, followed by a Markdown body. Generic pages use a title and optional description plus Markdown. Astro page routes render content entries at build time ([Routing guide](https://docs.astro.build/en/guides/routing/)).
 
-The local admin integration injects its page from `src/integrations/admin/page.astro` at the reserved `/admin/` route. The `menus` collection is data-only; it does not create a URL unless an Astro page explicitly renders it.
+The admin integration injects its page from `packages/admin/page.astro` at the reserved `/admin/` route. The `menus` collection is data-only; it does not create a URL unless an Astro page explicitly renders it.
 
 ## 4. Browser Git workspace
 

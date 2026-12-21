@@ -1,0 +1,51 @@
+{
+  "name": "astraeuscms-admin",
+  "version": "0.1.0",
+  "description": "A local-first repository editor Astro integration.",
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "page.astro",
+    "AdminWorkspace.astro",
+    "admin.css",
+    "admin-workspace.js",
+    "admin-git.worker.js",
+    "ckeditor-markdown.js",
+    "embed-repository.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "astro-integration",
+    "astro",
+    "cms",
+    "local-first"
+  ],
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kown7/astraeuscms.git",
+    "directory": "packages/admin"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.8"
+  },
+  "dependencies": {
+    "@isomorphic-git/lightning-fs": "^4.10.5",
+    "buffer": "^6.0.3",
+    "ckeditor5": "^49.1.0",
+    "fflate": "^0.8.3",
+    "isomorphic-git": "^1.44.13"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}
