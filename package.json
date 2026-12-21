@@ -8,9 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "predev": "node scripts/embed-repository.mjs --allow-dirty",
     "build": "astro build",
-    "prebuild": "node scripts/embed-repository.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -1,24 +1,17 @@
 import { execFileSync } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { zipSync } from 'fflate';
 import { Buffer } from 'node:buffer';
 import { createCipheriv, randomBytes } from 'node:crypto';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const gitDir = path.join(root, '.git');
-const archivePath = path.join(root, 'public', 'admin', 'base-git.zip');
-const metadataPath = path.join(root, 'public', 'admin', 'snapshot.json');
 const ENCRYPTED_ARCHIVE_MAGIC = Buffer.from('ASTRAEUS-ENC');
 
 function fail(message) {
-  console.error(`Cannot create Git snapshot: ${message}`);
-  process.exitCode = 1;
-  throw new Error(message);
+  throw new Error(`Cannot create Git snapshot: ${message}`);
 }
 
-function git(args, options = {}) {
+function git(root, args, options = {}) {
   try {
     return execFileSync('git', args, {
       cwd: root,
@@ -49,7 +42,10 @@ async function collectGitFiles(directory, relative = '') {
   return files;
 }
 
-async function main() {
+export async function embedRepository({ root, publicDir, allowDirty = false }) {
+  const gitDir = path.join(root, '.git');
+  const archivePath = path.join(publicDir, 'admin', 'base-git.zip');
+  const metadataPath = path.join(publicDir, 'admin', 'snapshot.json');
   let stat;
   try {
     stat = await fs.stat(gitDir);
@@ -57,12 +53,12 @@ async function main() {
     fail('expected a normal Git working copy with a .git directory.');
   }
   if (!stat.isDirectory()) fail('linked worktrees and .git indirection files are unsupported; use a normal clone.');
-  if (git(['rev-parse', '--is-bare-repository']) !== 'false') fail('bare repositories are unsupported; build from a checked-out working copy.');
+  if (git(root, ['rev-parse', '--is-bare-repository']) !== 'false') fail('bare repositories are unsupported; build from a checked-out working copy.');
 
-  const branch = git(['symbolic-ref', '--quiet', '--short', 'HEAD']);
+  const branch = git(root, ['symbolic-ref', '--quiet', '--short', 'HEAD']);
   if (!branch || branch.startsWith('(')) fail('detached HEAD is unsupported; check out a named branch.');
-  if (git(['rev-parse', '--show-object-format']) !== 'sha1') fail('SHA-256 Git repositories are unsupported by the browser Git/GitHub REST workflow; use SHA-1 objects.');
-  const baseSha = git(['rev-parse', '--verify', 'HEAD^{commit}']);
+  if (git(root, ['rev-parse', '--show-object-format']) !== 'sha1') fail('SHA-256 Git repositories are unsupported by the browser Git/GitHub REST workflow; use SHA-1 objects.');
+  const baseSha = git(root, ['rev-parse', '--verify', 'HEAD^{commit}']);
   if (!/^[0-9a-f]{40}$/i.test(baseSha)) fail('Git returned an invalid SHA-1 commit ID.');
 
   if (await fs.access(path.join(gitDir, 'shallow')).then(() => true, () => false)) {
@@ -72,7 +68,7 @@ async function main() {
     fail('Git object alternates are unsupported; make the repository object database self-contained.');
   }
 
-  const localConfig = git(['config', '--local', '--list']).toLowerCase().split('\n');
+  const localConfig = git(root, ['config', '--local', '--list']).toLowerCase().split('\n');
   if (localConfig.some((entry) => entry.startsWith('core.worktree='))) {
     fail('repositories with a configured worktree path are unsupported; use a normal clone.');
   }
@@ -80,11 +76,11 @@ async function main() {
     fail('partial clones are unsupported; make sure the complete Git history and object database are present.');
   }
 
-  const submodules = git(['ls-files', '--stage', '-z']).split('\0').filter(Boolean)
+  const submodules = git(root, ['ls-files', '--stage', '-z']).split('\0').filter(Boolean)
     .filter((record) => record.startsWith('160000 '));
   if (submodules.length) fail('repositories containing submodules are unsupported; remove or vendor submodules before building.');
 
-  const tracked = git(['ls-files', '-z']).split('\0').filter(Boolean);
+  const tracked = git(root, ['ls-files', '-z']).split('\0').filter(Boolean);
   const generatedRoots = ['dist/', '.astro/', 'node_modules/'];
   const generatedArtifacts = [archivePath, metadataPath].map((artifact) => path.relative(root, artifact).split(path.sep).join('/'));
   const trackedGenerated = tracked.filter((file) => generatedRoots.some((prefix) => file.startsWith(prefix)) || generatedArtifacts.includes(file));
@@ -101,8 +97,8 @@ async function main() {
     }
   }
 
-  if (process.env.ASTRAEUSCMS_ALLOW_DIRTY_SNAPSHOT !== '1' && !process.argv.includes('--allow-dirty')) {
-    const status = git(['status', '--porcelain=v1', '--untracked-files=all']);
+  if (process.env.ASTRAEUSCMS_ALLOW_DIRTY_SNAPSHOT !== '1' && !allowDirty) {
+    const status = git(root, ['status', '--porcelain=v1', '--untracked-files=all']);
     if (status) fail(`source tree is not clean. Commit or stash changes before building. Set ASTRAEUSCMS_ALLOW_DIRTY_SNAPSHOT=1 only for local development to bypass this check.\n${status}`);
   }
 
@@ -134,10 +130,3 @@ async function main() {
   await fs.writeFile(archivePath, archive);
   await fs.writeFile(metadataPath, metadataBytes);
 }
-
-main().catch((error) => {
-  if (!process.exitCode) {
-    console.error(error);
-    process.exitCode = 1;
-  }
-});

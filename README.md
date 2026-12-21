@@ -4,7 +4,7 @@ A local-first CMS for Astro. Edit the repository in `/admin/`; use its Git page 
 
 The sidebar status dot is red for uncommitted changes, orange when local `HEAD` differs from the last-known upstream commit, and green when aligned. It uses the deployed snapshot or the most recent explicit push result; GitHub is not polled in the background.
 
-At development start, `npm run dev` creates a `.git`-only snapshot from the current `HEAD` (allowing a dirty worktree). `npm run build` requires a clean working tree and packages the current Git metadata into `public/admin/base-git.zip`, alongside `public/admin/snapshot.json`; the browser checks out that commit to materialize the files.
+The local Astro integration injects the `/admin` route and creates a `.git`-only snapshot before Astro serves or builds the site. Development allows a dirty worktree; builds require a clean one and write `public/admin/base-git.zip` with `public/admin/snapshot.json`. The browser checks out that commit to materialize the files.
 
 ## Run locally
 
