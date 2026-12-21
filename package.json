@@ -7,7 +7,7 @@
   ],
   "engines": {
     "node": ">=22.23.4",
-    "npm": ">=9.9.0"
+    "npm": ">=9.6.5"
   },
   "scripts": {
     "dev": "astro dev",

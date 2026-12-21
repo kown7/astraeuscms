@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "description": "A local-first repository editor Astro integration.",
   "type": "module",
-  "scripts": {
-    "sbom": "npm sbom --workspace=astraeuscms-admin --sbom-format=spdx"
-  },
   "types": "./index.d.ts",
   "exports": {
     ".": {
