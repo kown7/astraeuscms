@@ -40,15 +40,15 @@ Reset requires checking a confirmation box; download or validation failure prese
 
 ## 5. Content model
 
-The MVP uses YAML for navigation data and Markdown content collections for posts and generic pages. Both are plain-text files editable in the admin; menus are not Markdown pages.
+The MVP uses YAML for navigation data, Markdown content collections, and static Astro pages. All are plain-text files editable in the admin; menus are not Markdown pages.
 
 - **Menus:** `src/data/menus/main.yaml`. This is structured data consumed by a rendering component, not a page or route. Each menu item has a label and a destination (`href`); the menu definition itself has no URL.
 - **Blog posts:** `src/content/blog/<slug>.md`. Frontmatter contains at least `title` and `pubDate`; optional fields include `description`, `draft`, and an explicit `slug`. The body is Markdown.
-- **Generic content:** `src/content/pages/<slug>.md`. Frontmatter contains `title` and optional `description`; the body is Markdown.
+- **Generic content:** `src/content/pages/<slug>.md` plus static `.astro` page routes under `src/pages/`. Astro routes with bracketed dynamic segments (such as `[slug].astro` or `[...slug].astro`) are excluded from the Content view.
 
-Astro components render menu data into navigation links. Blog and page documents are rendered only by corresponding Astro page routes; neither a menu YAML file nor a content file automatically becomes a URL.
+Astro components render menu data into navigation links. Blog and Markdown page documents are rendered only by corresponding Astro page routes; neither a menu YAML file nor a content file automatically becomes a URL.
 
-The MVP MUST list and edit existing menu, blog, and generic-content records and MUST support creating them at the corresponding paths. The Files view MUST allow explicit delete, rename, and move operations with confirmation; absence from an export MUST never imply deletion.
+The MVP MUST list and edit existing menu, blog, Markdown-content, and static Astro page records; dynamic Astro routes MUST NOT be included in the Content view. It MUST support creating menus, blog posts, and Markdown-content records at the corresponding paths. The Files view MUST allow explicit delete, rename, and move operations with confirmation; absence from an export MUST never imply deletion.
 
 ## 6. Functional requirements
 

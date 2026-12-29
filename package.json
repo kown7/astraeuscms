@@ -16,7 +16,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astraeuscms-admin": "0.1.0",
+    "astraeuscms/astraeuscms-admin": "^0.1.0",
     "astro": "^7.4.8"
   }
 }

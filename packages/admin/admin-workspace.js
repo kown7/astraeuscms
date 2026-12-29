@@ -96,6 +96,7 @@ function kindFor(path) {
   if (path.startsWith('src/data/menus/')) return 'menus';
   if (path.startsWith('src/content/blog/')) return 'blog';
   if (path.startsWith('src/content/pages/')) return 'content';
+  if (path.startsWith('src/pages/') && path.endsWith('.astro') && !path.includes('[') && !path.includes(']')) return 'content';
   return '';
 }
 

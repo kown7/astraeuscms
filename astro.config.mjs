@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import admin from 'astraeuscms-admin';
+import admin from '@astraeuscms/astraeuscms-admin';
 
 // https://astro.build/config
 export default defineConfig({
